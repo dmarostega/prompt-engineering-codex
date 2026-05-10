@@ -92,3 +92,34 @@ Abandone ou pivote sem dó se, após validação direta com pequenos negócios, 
 A hipótese mais frágil é: **“pequenos comércios alimentícios pagarão mensalmente por um controle de validade separado, sem etiqueta e sem integração com estoque/PDV.”**
 
 Essa hipótese precisa ser testada antes de investir em automação, design avançado ou integrações. O teste correto não é elogio em grupo de WhatsApp; é conseguir pilotos que cadastrem lotes reais e aceitem pagar uma mensalidade pequena depois do teste.
+
+## Como instalar o Laravel nesta estrutura
+
+O scaffold inicial deste repositório foi criado manualmente para contornar uma falha de rede no ambiente de geração. Por isso, se a branch não tiver a estrutura padrão completa do Laravel, **não basta rodar `composer install` e `npm install`**: esses comandos instalam dependências, mas não criam `artisan`, `config/`, `storage/`, `resources/views/app.blade.php`, `bootstrap/cache/` e outros arquivos do esqueleto da aplicação.
+
+A partir desta revisão, a estrutura mínima padrão foi adicionada ao repositório. Para instalar em uma máquina local:
+
+```bash
+cp .env.example .env
+composer install
+npm install
+php artisan key:generate
+php artisan migrate
+npm run dev
+php artisan serve
+```
+
+Se você quiser reconstruir a aplicação a partir de um Laravel novo, use uma pasta temporária e copie os arquivos de domínio deste projeto para dentro dela:
+
+```bash
+composer create-project laravel/laravel validade-alerta-base
+rsync -av app/ bootstrap/ config/ database/ public/ resources/ routes/ composer.json package.json vite.config.js validade-alerta-base/
+cd validade-alerta-base
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+```
+
+Atenção: o MVP ainda usa middleware `auth` nas rotas, mas não inclui telas completas de login/registro. Para uma validação real, o próximo passo pragmático é instalar um starter kit oficial, como Laravel Breeze com Vue/Inertia, ou implementar autenticação mínima própria antes de testar com usuários.
