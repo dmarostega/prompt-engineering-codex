@@ -1,0 +1,14 @@
+/vendor/
+/node_modules/
+
+.env
+
+/bootstrap/cache/*.php
+/storage/logs/*.log
+
+/public/build/
+/public/hot
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
